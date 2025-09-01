@@ -54,6 +54,7 @@ class PFClassId(enum.Enum):
     SETTINGS_FOLDER = "SetFold"
     SETTINGS_FOLDER_UNITS = "IntUnit"
     SHUNT = "ElmShnt"
+    SITE = "ElmSite"
     SOURCE_TYPE_HARMONIC_CURRENT = "TypHmccur"
     STATION_CONTROLLER = "ElmStactrl"
     STUDY_CASE = "IntCase"
@@ -1508,6 +1509,12 @@ class PowerFactoryTypes:
 
     class Transformer3WType(DataObject, t.Protocol):  # PFClassId.TRANSFORMER_3W_TYPE
         ...
+
+    class Site(DataObject, t.Protocol):
+        pDiagram: PowerFactoryTypes.GridDiagram
+        pZone: PowerFactoryTypes.DataObject
+        pArea: PowerFactoryTypes.DataObject
+        cpMeteostat: PowerFactoryTypes.DataObject # ElmMeteostat currently not supported
 
     class Shunt(Element, t.Protocol):  # PFClassId.SHUNT
         bus1: PowerFactoryTypes.StationCubicle | None

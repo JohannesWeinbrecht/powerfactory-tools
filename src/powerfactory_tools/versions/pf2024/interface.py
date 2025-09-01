@@ -1008,6 +1008,21 @@ class PowerFactoryInterface:
     ) -> Sequence[PFTypes.DataObject]:
         return self.grid_model_elements(class_name=PFClassId.ZONE.value, name=name)
 
+    def site(
+        self,
+        name: str = "*",
+        /,
+    ) -> PFTypes.Site | None:
+        return self.first_of(self.sites(name))
+
+    def sites(
+        self,
+        name: str = "*",
+        /,
+    ) -> Sequence[PFTypes.Site]:
+        elements = self.grid_model_elements(class_name=PFClassId.SITE.value, name=name)
+        return [t.cast("PFTypes.Site", element) for element in elements]
+
     def grid_diagram(
         self,
         name: str = "*",
